@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Omi Companion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com; media-src blob: https://*.dropboxusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121716" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Omi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="welcome" hidden>
+  <h1>Omi Companion</h1>
+  <p>Search and read your conversations in Russian and English.</p>
+  <button id="connect" class="primary">Connect Dropbox</button>
+  <p id="setup-note" class="note" hidden>Dropbox isn't set up yet. You can look around with sample conversations.</p>
+  <button id="demo">Try sample conversations</button>
+  <p id="welcome-error" class="error" role="alert" hidden></p>
+</section>
+
+<div id="app" hidden>
+  <div id="list-pane">
+    <header>
+      <div class="bar">
+        <h1>Conversations</h1>
+        <button id="sync">Sync</button>
+        <button id="leave">Disconnect</button>
+      </div>
+      <input id="search" type="search" placeholder="Search Russian or English" aria-label="Search conversations" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div id="filters" class="choices" role="group" aria-label="Show">
+        <button data-filter="all">All</button>
+        <button data-filter="laughter">Laughter</button>
+        <button data-filter="singing">Singing</button>
+      </div>
+      <p id="status" role="status"></p>
+    </header>
+    <main id="list"></main>
+  </div>
+  <article id="detail" aria-label="Conversation"></article>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

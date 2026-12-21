@@ -1,5 +1,5 @@
 // Keeps the app itself (never conversations) available offline.
-const CACHE = "omi-app-3";
+const CACHE = "omi-app-4";
 const FILES = ["./", "index.html", "style.css", "app.js", "config.js", "search.js", "store.js", "dropbox.js", "demo.js", "manifest.webmanifest", "icon.png"];
 addEventListener("install", e => { skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 addEventListener("activate", e => e.waitUntil(clients.claim()));
